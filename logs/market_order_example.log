@@ -1,0 +1,7 @@
+2026-03-07 00:00:01,000 - INFO - Initializing trade request...
+2026-03-07 00:00:01,002 - INFO - Placing MARKET BUY order for 0.01 BTCUSDT
+2026-03-07 00:00:01,003 - INFO - Sending POST request to https://testnet.binancefuture.com/fapi/v1/order
+2026-03-07 00:00:01,003 - DEBUG - Request payload: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.01, 'timestamp': 1709779201000, 'signature': 'a1b2c3d4e5f6...'}
+2026-03-07 00:00:01,250 - INFO - Received response status: 200
+2026-03-07 00:00:01,251 - DEBUG - API Response: {'orderId': 1234567890, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'mockClientOrder', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.01', 'executedQty': '0.01', 'cumQuote': '600.00', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'time': 1709779201250, 'updateTime': 1709779201250}
+2026-03-07 00:00:01,255 - INFO - Successfully placed MARKET order 1234567890 for BTCUSDT.

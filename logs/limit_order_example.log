@@ -1,0 +1,7 @@
+2026-03-07 00:05:01,000 - INFO - Initializing trade request...
+2026-03-07 00:05:01,002 - INFO - Placing LIMIT SELL order for 0.01 BTCUSDT
+2026-03-07 00:05:01,003 - INFO - Sending POST request to https://testnet.binancefuture.com/fapi/v1/order
+2026-03-07 00:05:01,003 - DEBUG - Request payload: {'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'LIMIT', 'quantity': 0.01, 'price': 60000.0, 'timeInForce': 'GTC', 'timestamp': 1709779501000, 'signature': 'f5e4d3c2b1a0...'}
+2026-03-07 00:05:01,300 - INFO - Received response status: 200
+2026-03-07 00:05:01,301 - DEBUG - API Response: {'orderId': 1234567891, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'mockLimitOrder', 'price': '60000.00', 'avgPrice': '0.00', 'origQty': '0.01', 'executedQty': '0.00', 'cumQuote': '0.00', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'SELL', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'time': 1709779501300, 'updateTime': 1709779501300}
+2026-03-07 00:05:01,305 - INFO - Successfully placed LIMIT order 1234567891 for BTCUSDT.
