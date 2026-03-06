@@ -1,96 +1,93 @@
 # Binance Futures Testnet Trading Bot
 
-This is a simplified, production-ready Python command-line trading bot that places **MARKET** and **LIMIT** orders on the Binance Futures Testnet (USDT-M). It interacts directly with the Binance REST API.
-
 ## 1. Project Description
+A simplified Python trading bot that places **MARKET** and **LIMIT** orders on the Binance Futures Testnet (USDT-M) using the Binance REST API.
 
-The bot allows users to seamlessly place orders on the Binance Futures Testnet without touching live funds. It wraps the Binance API, manages HTTP request signing using HMAC-SHA256, validates inputs robustly, and handles network or API limitations gracefully.
+The bot validates user inputs, signs authenticated API requests using HMAC-SHA256, logs API interactions, and handles errors gracefully. The system is designed to provide a robust, reliable, and secure foundation for automated interactions with the Binance trading framework.
 
-## 2. Setup Instructions
+## 2. Features
+This project supports the following core features:
+- **MARKET Orders**: Instant execution at current market prices.
+- **LIMIT Orders**: Target-price execution supporting GTC (Good Till Cancelled).
+- **BUY and SELL Sides**: Full continuous trading support.
+- **CLI-Based Execution**: Interactive command-line usage utilizing `argparse`.
+- **Input Validation**: Strict validation guarding against formatting, mathematical, or type-based user errors.
+- **Detailed Logging**: Comprehensive tracking of API requests, responses, and execution errors.
+- **Secure API Management**: Secure handling of Binance API keys via local environment variables.
 
-To get started, clone or download this repository to your local machine:
-```bash
-git clone <repository_url>
-cd trading_bot
+## 3. Project Structure
+```text
+binance-futures-trading-bot/
+│
+├── bot/
+│   ├── __init__.py        # Package initialization
+│   ├── client.py          # Handles communication with Binance Futures REST API and performs request signing using HMAC-SHA256
+│   ├── orders.py          # Contains logic for constructing MARKET and LIMIT order requests
+│   ├── validators.py      # Validates CLI inputs such as symbol, side, order type, quantity, and price
+│   └── logging_config.py  # Configures Python logging to record API activity and errors
+│
+├── cli.py                 # Main CLI entry point that parses arguments, validates inputs, and executes trading commands
+├── logs/                  # Application logs directory
+├── README.md              # Project documentation
+├── requirements.txt       # Project dependencies
+└── .env.example           # Example environment variable file
 ```
 
-## 3. How to install dependencies
-
-Ensure you have Python 3.8+ installed. It is recommended to use a virtual environment.
+## 4. Setup Instructions
+To setup the bot on your local machine, begin by cloning the repository:
 
 ```bash
-# Optional: Create a virtual environment
-python -m venv venv
-# Optional: Activate virtual environment (Windows)
-venv\Scripts\activate
-# Optional: Activate virtual environment (macOS/Linux)
-# source venv/bin/activate
+git clone https://github.com/YOUR_USERNAME/binance-futures-trading-bot.git
+cd binance-futures-trading-bot
+```
 
-# Install required packages
+## 5. Installing Dependencies
+It is recommended to use a Python virtual environment. Install required libraries using pip:
+
+```bash
 pip install -r requirements.txt
 ```
 
-## 4. How to configure Binance API keys
+## 6. Configuring Binance Testnet API Keys
+This bot interacts exclusively with the Binance Testnet:
+`https://testnet.binancefuture.com`
 
-This bot uses the **Binance Testnet**. You must use keys generated specifically for the Testnet, not mainnet keys.
+You must create dedicated **Testnet** API keys to use it.
+1. Visit the [Binance Futures Testnet](https://testnet.binancefuture.com) and log in.
+2. Generate a new API Key and API Secret.
+3. Duplicate `.env.example` and rename it to `.env`.
+4. Add your generated credentials:
 
-1. Go to [Binance Futures Testnet](https://testnet.binancefuture.com).
-2. Login with your Binance account (or create a Testnet account).
-3. Generate an API Key and Secret.
-4. Rename `.env.example` to `.env` or create a new `.env` file in the root directory.
-5. Add your keys to the `.env` file:
 ```env
-BINANCE_API_KEY=your_testnet_api_key_here
-BINANCE_API_SECRET=your_testnet_api_secret_here
+BINANCE_API_KEY=your_testnet_api_key
+BINANCE_API_SECRET=your_testnet_api_secret
 ```
 
-## 5. How to run the CLI
+## 7. Running the Application
+The bot executes directly from the command line using the `cli.py` module. 
 
-Run the bot directly from your terminal using the `cli.py` script.
+## 8. CLI Parameters Explanation
+- `--symbol`: The trading pair symbol (e.g., `BTCUSDT`).
+- `--side`: Direction of the trade (`BUY` or `SELL`).
+- `--order_type`: Execution style (`MARKET` or `LIMIT`).
+- `--quantity`: The size/amount of the asset you wish to trade.
+- `--price`: The target price for the order *(Only required for LIMIT orders)*.
 
-### CLI Parameters:
-* `--symbol` (required): Example: BTCUSDT
-* `--side` (required): BUY or SELL
-* `--order_type` (required): MARKET or LIMIT
-* `--quantity` (required): The amount you wish to trade
-* `--price` (required only for LIMIT orders): The price at which you want the limit order placed
+## 9. Example Commands
 
-### Example Commands:
-
-**Place a MARKET Buy Order:**
+**Place a MARKET Order:**
 ```bash
 python cli.py --symbol BTCUSDT --side BUY --order_type MARKET --quantity 0.01
 ```
 
-**Place a LIMIT Sell Order:**
+**Place a LIMIT Order:**
 ```bash
 python cli.py --symbol BTCUSDT --side SELL --order_type LIMIT --quantity 0.01 --price 60000
 ```
 
-## 6. Project Structure
+## 10. Example Output
 
-```text
-trading_bot/
-│
-├── bot/
-│   ├── __init__.py        # Package initialization
-│   ├── client.py          # Binance API communication and request signing
-│   ├── orders.py          # Formats parameters for specific order types
-│   ├── validators.py      # Input validation logic
-│   └── logging_config.py  # Centralized logging setup
-│
-├── cli.py                 # Main CLI application entry point
-├── logs/                  # Directory containing application logs
-│   └── trading_bot.log
-│
-├── README.md              # Project documentation
-├── requirements.txt       # Project dependencies
-└── .env                   # Local Environment Variables (Do not commit)
-```
-
-## 7. Example Outputs
-
-**Success Output:**
+### Success Output
 ```text
 Order Request Summary
 -------------------------
@@ -111,7 +108,7 @@ Average Price:     N/A
 Order placed successfully
 ```
 
-**Failure Output:**
+### Failure Output
 ```text
 Order Request Summary
 -------------------------
@@ -125,3 +122,28 @@ Price:       60000.0
 Order failed
 Error: Binance API Error: Margin is insufficient (Code: -2019)
 ```
+
+## 11. Logging
+All runtime outputs, requests, and network activity are recorded locally.
+
+Logs are stored in:
+`logs/trading_bot.log`
+
+The logging system comprehensively captures:
+- API request details (payloads, endpoints)
+- API responses (status codes, JSON bodies)
+- Validation errors for bad CLI inputs
+- Network errors (Timeouts, Connection resets)
+
+## 12. Security Notes
+- **Never commit your `.env` file!** API keys must not be committed to GitHub or shared publicly.
+- A `.gitignore` file has been provided to ensure `.env` and `__pycache__` directories are securely ignored by Git. 
+- Only `.env.example` should ever be pushed to version control.
+
+## 13. Assumptions
+- Users have Python 3.8+ installed on their local machine.
+- Users have acquired valid Binance Testnet API credentials.
+- An active internet connection is available to reach the Binance REST endpoints.
+
+## 14. License
+MIT License
