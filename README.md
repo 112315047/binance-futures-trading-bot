@@ -1,5 +1,7 @@
 # Binance Futures Testnet Trading Bot
 
+A CLI-based Python trading bot that places MARKET and LIMIT orders on the Binance Futures Testnet with input validation, structured logging, and secure API authentication.
+
 ## 1. Project Description
 A simplified Python trading bot that places **MARKET** and **LIMIT** orders on the Binance Futures Testnet (USDT-M) using the Binance REST API.
 
@@ -9,7 +11,7 @@ The bot validates user inputs, signs authenticated API requests using HMAC-SHA25
 This project supports the following core features:
 - **MARKET Orders**: Instant execution at current market prices.
 - **LIMIT Orders**: Target-price execution supporting GTC (Good Till Cancelled).
-- **BUY and SELL Sides**: Full continuous trading support.
+- **BUY and SELL Sides**: Supports both BUY and SELL order directions.
 - **CLI-Based Execution**: Interactive command-line usage utilizing `argparse`.
 - **Input Validation**: Strict validation guarding against formatting, mathematical, or type-based user errors.
 - **Detailed Logging**: Comprehensive tracking of API requests, responses, and execution errors.
@@ -20,24 +22,24 @@ This project supports the following core features:
 binance-futures-trading-bot/
 │
 ├── bot/
-│   ├── __init__.py        # Package initialization
-│   ├── client.py          # Handles communication with Binance Futures REST API and performs request signing using HMAC-SHA256
-│   ├── orders.py          # Contains logic for constructing MARKET and LIMIT order requests
-│   ├── validators.py      # Validates CLI inputs such as symbol, side, order type, quantity, and price
-│   └── logging_config.py  # Configures Python logging to record API activity and errors
+│   ├── __init__.py
+│   ├── client.py
+│   ├── orders.py
+│   ├── validators.py
+│   └── logging_config.py
 │
-├── cli.py                 # Main CLI entry point that parses arguments, validates inputs, and executes trading commands
-├── logs/                  # Application logs directory
-├── README.md              # Project documentation
-├── requirements.txt       # Project dependencies
-└── .env.example           # Example environment variable file
+├── cli.py
+├── logs/
+├── README.md
+├── requirements.txt
+└── .env.example
 ```
 
 ## 4. Setup Instructions
 To setup the bot on your local machine, begin by cloning the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/binance-futures-trading-bot.git
+git clone https://github.com/112315047/binance-futures-trading-bot.git
 cd binance-futures-trading-bot
 ```
 
